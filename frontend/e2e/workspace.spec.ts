@@ -1,0 +1,46 @@
+import { test, expect } from '@playwright/test'
+
+test('workspace opens with upload and search', async ({ page }) => {
+  await page.goto('http://localhost:5173')
+  await expect(page).toHaveTitle('DocFlow')
+  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'DocFlow dashboard' })).toBeVisible()
+  await expect(page.getByText('Connected workspace')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Collapse sidebar' }).click()
+  await expect(page.locator('.app-shell')).toHaveClass(/compact-nav/)
+  await page.locator('.sidebar-brand-row').hover()
+  await page.getByRole('button', { name: 'Expand sidebar' }).click()
+  await page.getByRole('button', { name: 'Documents', exact: true }).click()
+  await expect(page.getByLabel('Search documents')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Upload files' })).toBeVisible()
+  await page.getByRole('button', { name: 'Upload', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'Upload documents' })).toBeVisible()
+})
+
+test('recorded invoice walkthrough', async ({ page }) => {
+  test.setTimeout(240_000) // First semantic search may download and load the embedding model.
+  await page.goto('http://localhost:5173')
+  await page.getByRole('button', { name: 'Upload', exact: true }).click()
+  await page.locator('input[type=file]').setInputFiles('../backend/tests/fixtures/invoice.pdf')
+  const uploadResponse = page.waitForResponse(response => response.url().endsWith('/documents') && response.request().method() === 'POST')
+  await page.getByRole('button', { name: 'Upload 1 document' }).click()
+  const [uploaded] = await (await uploadResponse).json()
+  await expect(page.getByRole('heading', { name: 'Review documents' })).toBeVisible({ timeout: 60000 })
+  await expect(page.locator('.review-viewer-title')).toContainText('invoice.pdf')
+  await expect.poll(async () => page.getByLabel('PDF page 1').evaluate((canvas: HTMLCanvasElement) => canvas.width), { timeout: 60000 }).toBeGreaterThan(0)
+  await expect(page.getByLabel('Invoice number')).toHaveValue('DEMO-2026-001', { timeout: 120000 })
+  await page.getByLabel('Tax', { exact: true }).fill('0')
+  await page.getByLabel('Invoice total').fill('100')
+  await page.getByLabel('Correction reason').fill('Walkthrough verification')
+  await page.getByRole('button', { name: 'Save correction' }).click()
+  await expect(page.getByRole('heading', { name: 'Documents', exact: true })).toBeVisible()
+  await expect.poll(async () => {
+    const result = await page.request.get(`http://127.0.0.1:8000/documents/${uploaded.id}`)
+    return (await result.json()).invoices[0].tax
+  }).toBe('0')
+  await page.getByRole('banner').getByRole('button', { name: 'Search' }).click()
+  await page.getByLabel('Search documents').fill('DEMO-2026-001')
+  await expect(page.getByRole('button', { name: /invoice.pdf/ }).first()).toBeVisible({ timeout: 60000 })
+  await page.getByRole('button', { name: 'Semantic', exact: true }).click()
+  await expect(page.getByRole('button', { name: /invoice.pdf/ }).first()).toBeVisible({ timeout: 120000 })
+})

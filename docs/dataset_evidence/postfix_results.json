@@ -1,0 +1,689 @@
+{
+  "04_spreadsheets/11_multisheet_invoices.xlsx": {
+    "file": "04_spreadsheets/11_multisheet_invoices.xlsx",
+    "scenario": "Two invoices and four line items on two sheets",
+    "expected_status": "processed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:53:42.834763+00:00",
+    "document_id": "f167a2a6-0c29-44b4-a2c8-5137f8244c6a",
+    "document": {
+      "id": "f167a2a6-0c29-44b4-a2c8-5137f8244c6a",
+      "name": "11_multisheet_invoices.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 4772,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "INV-1011",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "ABC Technologies",
+          "customer_name": "Northstar Services",
+          "subtotal": "1000",
+          "discount": null,
+          "shipping": null,
+          "tax": "100",
+          "total": "1100",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer monitor",
+              "quantity": "2",
+              "unit_price": "300",
+              "amount": "600"
+            },
+            {
+              "description": "Keyboard and mouse set",
+              "quantity": "4",
+              "unit_price": "100",
+              "amount": "400"
+            }
+          ],
+          "source_pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "invoice_number": "INV-1012",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "Orchid Test Logistics",
+          "customer_name": "Northstar Services",
+          "subtotal": "1000",
+          "discount": null,
+          "shipping": null,
+          "tax": "50",
+          "total": "1050",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer monitor",
+              "quantity": "2",
+              "unit_price": "300",
+              "amount": "600"
+            },
+            {
+              "description": "Keyboard and mouse set",
+              "quantity": "4",
+              "unit_price": "100",
+              "amount": "400"
+            }
+          ],
+          "source_pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "validation": [
+        [],
+        []
+      ],
+      "needs_review": false,
+      "created_at": "2026-12-13T18:53:42.765258+06:00",
+      "extracted_text": "[Page 1]\nSheet: Invoices\nInvoice number | Invoice date | Supplier name | Customer name | Currency | Subtotal | Tax | Total\nINV-1011 | 2026-12-01 | ABC Technologies | Northstar Services | USD | 1000 | 100 | 1100\nINV-1012 | 2026-12-01 | Orchid Test Logistics | Northstar Services | USD | 1000 | 50 | 1050\n[Page 2]\nSheet: Line items\nInvoice number | Description | Quantity | Unit price | Amount\nINV-1011 | Computer monitor | 2 | 300 | 600\nINV-1011 | Keyboard and mouse set | 4 | 100 | 400\nINV-1012 | Computer monitor | 2 | 300 | 600\nINV-1012 | Keyboard and mouse set | 4 | 100 | 400"
+    },
+    "elapsed_seconds": 4.14
+  },
+  "04_spreadsheets/12_legacy_invoice.xls": {
+    "file": "04_spreadsheets/12_legacy_invoice.xls",
+    "scenario": "Actual BIFF8 legacy XLS with two sheets",
+    "expected_status": "processed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:53:46.863133+00:00",
+    "document_id": "08452035-7935-4316-b283-c68e77754233",
+    "document": {
+      "id": "08452035-7935-4316-b283-c68e77754233",
+      "name": "12_legacy_invoice.xls",
+      "type": "application/vnd.ms-excel",
+      "size": 7168,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "INV-1013",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "Delta Test Trading",
+          "customer_name": "Northstar Services",
+          "subtotal": "1000",
+          "discount": null,
+          "shipping": null,
+          "tax": "100",
+          "total": "1100",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer monitor",
+              "quantity": "2",
+              "unit_price": "300",
+              "amount": "600"
+            },
+            {
+              "description": "Keyboard and mouse set",
+              "quantity": "4",
+              "unit_price": "100",
+              "amount": "400"
+            }
+          ],
+          "source_pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "validation": [
+        [
+          "Duplicate supplier and invoice number"
+        ]
+      ],
+      "needs_review": true,
+      "created_at": "2026-12-13T18:53:46.857880+06:00",
+      "extracted_text": "[Page 1]\nSheet: Invoices\nInvoice number | Invoice date | Supplier name | Customer name | Currency | Subtotal | Tax | Total\nINV-1013 | 2026-12-01 | Delta Test Trading | Northstar Services | USD | 1000 | 100 | 1100\n[Page 2]\nSheet: Line items\nInvoice number | Description | Quantity | Unit price | Amount\nINV-1013 | Computer monitor | 2 | 300 | 600\nINV-1013 | Keyboard and mouse set | 4 | 100 | 400"
+    },
+    "elapsed_seconds": 78.28
+  },
+  "05_csv/13_invoice_records.csv": {
+    "file": "05_csv/13_invoice_records.csv",
+    "scenario": "CSV grouped by invoice identifier; header fields repeated per line item",
+    "expected_status": "processed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:55:05.139996+00:00",
+    "document_id": "b5f9fefe-5896-4a34-8d82-61a2bf5c4e27",
+    "document": {
+      "id": "b5f9fefe-5896-4a34-8d82-61a2bf5c4e27",
+      "name": "13_invoice_records.csv",
+      "type": "application/vnd.ms-excel",
+      "size": 546,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "INV-1014",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "ABC Technologies",
+          "customer_name": "Northstar Services",
+          "subtotal": "1000",
+          "discount": null,
+          "shipping": null,
+          "tax": "100",
+          "total": "1100",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer monitor",
+              "quantity": "2",
+              "unit_price": "300",
+              "amount": "600"
+            },
+            {
+              "description": "Keyboard and mouse set",
+              "quantity": "4",
+              "unit_price": "100",
+              "amount": "400"
+            }
+          ],
+          "source_pages": [
+            1
+          ]
+        },
+        {
+          "invoice_number": "INV-1015",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "Cedar Office Supply",
+          "customer_name": "Northstar Services",
+          "subtotal": "1000",
+          "discount": null,
+          "shipping": null,
+          "tax": "0",
+          "total": "1000",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer monitor",
+              "quantity": "2",
+              "unit_price": "300",
+              "amount": "600"
+            },
+            {
+              "description": "Keyboard and mouse set",
+              "quantity": "4",
+              "unit_price": "100",
+              "amount": "400"
+            }
+          ],
+          "source_pages": [
+            1
+          ]
+        }
+      ],
+      "validation": [
+        [
+          "Duplicate supplier and invoice number"
+        ],
+        []
+      ],
+      "needs_review": true,
+      "created_at": "2026-12-13T18:55:05.139996+06:00",
+      "extracted_text": "[Page 1]\nSheet: CSV\nInvoice number | Invoice date | Supplier name | Customer name | Currency | Subtotal | Tax | Total | Description | Quantity | Unit price | Amount\nINV-1014 | 2026-12-01 | ABC Technologies | Northstar Services | USD | 1000 | 100 | 1100 | Computer monitor | 2 | 300 | 600\nINV-1014 | 2026-12-01 | ABC Technologies | Northstar Services | USD | 1000 | 100 | 1100 | Keyboard and mouse set | 4 | 100 | 400\nINV-1015 | 2026-12-01 | Cedar Office Supply | Northstar Services | USD | 1000 | 0 | 1000 | Computer monitor | 2 | 300 | 600\nINV-1015 | 2026-12-01 | Cedar Office Supply | Northstar Services | USD | 1000 | 0 | 1000 | Keyboard and mouse set | 4 | 100 | 400"
+    },
+    "elapsed_seconds": 2.03
+  },
+  "06_cross_verification/16_INV-001_matching.xlsx": {
+    "file": "06_cross_verification/16_INV-001_matching.xlsx",
+    "scenario": "Matching Excel reference",
+    "expected_status": "processed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:55:07.177068+00:00",
+    "document_id": "ebef278a-acf6-4537-a943-1ca45fdaf58e",
+    "document": {
+      "id": "ebef278a-acf6-4537-a943-1ca45fdaf58e",
+      "name": "16_INV-001_matching.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 4627,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "INV-001",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "ABC Technologies",
+          "customer_name": "Northstar Services",
+          "subtotal": "5000",
+          "discount": null,
+          "shipping": null,
+          "tax": "500",
+          "total": "5500",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer workstation",
+              "quantity": "5",
+              "unit_price": "1000",
+              "amount": "5000"
+            }
+          ],
+          "source_pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "validation": [
+        [
+          "Duplicate supplier and invoice number",
+          "subtotal differs across documents",
+          "total differs across documents",
+          "total differs across documents",
+          "subtotal differs across documents",
+          "total differs across documents"
+        ]
+      ],
+      "needs_review": true,
+      "created_at": "2026-12-13T18:55:07.171260+06:00",
+      "extracted_text": "[Page 1]\nSheet: Invoices\nInvoice number | Invoice date | Supplier name | Customer name | Currency | Subtotal | Tax | Total\nINV-001 | 2026-12-01 | ABC Technologies | Northstar Services | USD | 5000 | 500 | 5500\n[Page 2]\nSheet: Line items\nInvoice number | Description | Quantity | Unit price | Amount\nINV-001 | Computer workstation | 5 | 1000 | 5000"
+    },
+    "elapsed_seconds": 2.022
+  },
+  "06_cross_verification/18_INV-001_mismatch.csv": {
+    "file": "06_cross_verification/18_INV-001_mismatch.csv",
+    "scenario": "CSV total differs from PDF and fails financial check",
+    "expected_status": "needs_review",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:55:09.201176+00:00",
+    "document_id": "2fd33221-b70f-447f-93e0-42dc58c2bfc6",
+    "document": {
+      "id": "2fd33221-b70f-447f-93e0-42dc58c2bfc6",
+      "name": "18_INV-001_mismatch.csv",
+      "type": "application/vnd.ms-excel",
+      "size": 231,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "INV-001",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "ABC Technologies",
+          "customer_name": "Northstar Services",
+          "subtotal": "5000",
+          "discount": null,
+          "shipping": null,
+          "tax": "500",
+          "total": "5700",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer workstation",
+              "quantity": "5",
+              "unit_price": "1000",
+              "amount": "5000"
+            }
+          ],
+          "source_pages": [
+            1
+          ]
+        }
+      ],
+      "validation": [
+        [
+          "Subtotal minus discount plus shipping and tax differs from total",
+          "Duplicate supplier and invoice number",
+          "total differs across documents",
+          "total differs across documents",
+          "total differs across documents",
+          "subtotal differs across documents",
+          "subtotal differs across documents",
+          "total differs across documents"
+        ]
+      ],
+      "needs_review": true,
+      "created_at": "2026-12-13T18:55:09.195838+06:00",
+      "extracted_text": "[Page 1]\nSheet: CSV\nInvoice number | Invoice date | Supplier name | Customer name | Currency | Subtotal | Tax | Total | Description | Quantity | Unit price | Amount\nINV-001 | 2026-12-01 | ABC Technologies | Northstar Services | USD | 5000 | 500 | 5700 | Computer workstation | 5 | 1000 | 5000"
+    },
+    "elapsed_seconds": 2.022
+  },
+  "08_invalid_documents/25_corrupted.pdf": {
+    "file": "08_invalid_documents/25_corrupted.pdf",
+    "scenario": "Truncated invalid PDF must fail safely",
+    "expected_status": "failed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:55:11.227353+00:00",
+    "document_id": "38df0f91-b7e3-49b8-9b02-edba0f45362b",
+    "document": {
+      "id": "38df0f91-b7e3-49b8-9b02-edba0f45362b",
+      "name": "25_corrupted.pdf",
+      "type": "application/pdf",
+      "size": 44,
+      "status": "failed",
+      "progress": 0,
+      "error": "ValueError: processing failed",
+      "invoices": [],
+      "validation": [],
+      "needs_review": false,
+      "created_at": "2026-12-13T18:55:11.222343+06:00",
+      "extracted_text": null
+    },
+    "elapsed_seconds": 4.03
+  },
+  "09_large_pdf/27_three_page_invoice.pdf": {
+    "file": "09_large_pdf/27_three_page_invoice.pdf",
+    "scenario": "One invoice spans three pages; 18 distinct line items",
+    "expected_status": "processed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:55:15.262575+00:00",
+    "document_id": "86442624-7030-4935-9ca3-3a4cca1f1160",
+    "document": {
+      "id": "86442624-7030-4935-9ca3-3a4cca1f1160",
+      "name": "27_three_page_invoice.pdf",
+      "type": "application/pdf",
+      "size": 5433,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "INV-1027",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "Cedar Office Supply",
+          "customer_name": "Northstar Services",
+          "subtotal": "1298.00",
+          "discount": null,
+          "shipping": null,
+          "tax": "55.00",
+          "total": "1353.00",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Office supply item 01",
+              "quantity": "2",
+              "unit_price": "12.00",
+              "amount": "24.00"
+            },
+            {
+              "description": "Office supply item 02",
+              "quantity": "3",
+              "unit_price": "14.00",
+              "amount": "42.00"
+            },
+            {
+              "description": "Office supply item 03",
+              "quantity": "4",
+              "unit_price": "16.00",
+              "amount": "64.00"
+            },
+            {
+              "description": "Office supply item 04",
+              "quantity": "1",
+              "unit_price": "18.00",
+              "amount": "18.00"
+            },
+            {
+              "description": "Office supply item 05",
+              "quantity": "2",
+              "unit_price": "20.00",
+              "amount": "40.00"
+            },
+            {
+              "description": "Office supply item 06",
+              "quantity": "3",
+              "unit_price": "22.00",
+              "amount": "66.00"
+            },
+            {
+              "description": "Office supply item 07",
+              "quantity": "4",
+              "unit_price": "24.00",
+              "amount": "96.00"
+            },
+            {
+              "description": "Office supply item 08",
+              "quantity": "1",
+              "unit_price": "26.00",
+              "amount": "26.00"
+            },
+            {
+              "description": "Office supply item 09",
+              "quantity": "2",
+              "unit_price": "28.00",
+              "amount": "56.00"
+            },
+            {
+              "description": "Office supply item 10",
+              "quantity": "3",
+              "unit_price": "30.00",
+              "amount": "90.00"
+            },
+            {
+              "description": "Office supply item 11",
+              "quantity": "4",
+              "unit_price": "32.00",
+              "amount": "128.00"
+            },
+            {
+              "description": "Office supply item 12",
+              "quantity": "1",
+              "unit_price": "34.00",
+              "amount": "34.00"
+            },
+            {
+              "description": "Office supply item 13",
+              "quantity": "2",
+              "unit_price": "36.00",
+              "amount": "72.00"
+            },
+            {
+              "description": "Office supply item 14",
+              "quantity": "3",
+              "unit_price": "38.00",
+              "amount": "114.00"
+            },
+            {
+              "description": "Office supply item 15",
+              "quantity": "4",
+              "unit_price": "40.00",
+              "amount": "160.00"
+            },
+            {
+              "description": "Office supply item 16",
+              "quantity": "1",
+              "unit_price": "42.00",
+              "amount": "42.00"
+            },
+            {
+              "description": "Office supply item 17",
+              "quantity": "2",
+              "unit_price": "44.00",
+              "amount": "88.00"
+            },
+            {
+              "description": "Office supply item 18",
+              "quantity": "3",
+              "unit_price": "46.00",
+              "amount": "138.00"
+            }
+          ],
+          "source_pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "validation": [
+        [
+          "Duplicate supplier and invoice number"
+        ]
+      ],
+      "needs_review": true,
+      "created_at": "2026-12-13T18:55:15.252997+06:00",
+      "extracted_text": "[Page 1]\nCedar Office Supply\nBusiness documents - synthetic example\nINVOICE\nInvoice number\nINV-1027\nInvoice date\n2026-12-01\nCurrency\nUSD\nCustomer\nNorthstar Services\nDescription\nQty\nUnit price\nAmount\nOffice supply item 01\n2\n12.00\n24.00\nOffice supply item 02\n3\n14.00\n42.00\nOffice supply item 03\n4\n16.00\n64.00\nOffice supply item 04\n1\n18.00\n18.00\nOffice supply item 05\n2\n20.00\n40.00\nOffice supply item 06\n3\n22.00\n66.00\nLine items continue on the next page.\nFICTIONAL TEST DATA - NOT A REAL PAYMENT REQUEST\nPage 1 of 3\n[Page 2]\nCedar Office Supply\nBusiness documents - synthetic example\nINVOICE\nInvoice number\nINV-1027\nInvoice date\n2026-12-01\nCurrency\nUSD\nCustomer\nNorthstar Services\nDescription\nQty\nUnit price\nAmount\nOffice supply item 07\n4\n24.00\n96.00\nOffice supply item 08\n1\n26.00\n26.00\nOffice supply item 09\n2\n28.00\n56.00\nOffice supply item 10\n3\n30.00\n90.00\nOffice supply item 11\n4\n32.00\n128.00\nOffice supply item 12\n1\n34.00\n34.00\nLine items continue on the next page.\nFICTIONAL TEST DATA - NOT A REAL PAYMENT REQUEST\nPage 2 of 3\n[Page 3]\nCedar Office Supply\nBusiness documents - synthetic example\nINVOICE\nInvoice number\nINV-1027\nInvoice date\n2026-12-01\nCurrency\nUSD\nCustomer\nNorthstar Services\nDescription\nQty\nUnit price\nAmount\nOffice supply item 13\n2\n36.00\n72.00\nOffice supply item 14\n3\n38.00\n114.00\nOffice supply item 15\n4\n40.00\n160.00\nOffice supply item 16\n1\n42.00\n42.00\nOffice supply item 17\n2\n44.00\n88.00\nOffice supply item 18\n3\n46.00\n138.00\nSubtotal\n1,298.00\nTax\n55.00\nInvoice total\n1,353.00\nFICTIONAL TEST DATA - NOT A REAL PAYMENT REQUEST\nPage 3 of 3"
+    },
+    "elapsed_seconds": 8.049
+  },
+  "06_cross_verification/29_INV-001_mismatch.xlsx": {
+    "file": "06_cross_verification/29_INV-001_mismatch.xlsx",
+    "scenario": "PDF versus Excel: internally valid but different subtotal and total",
+    "expected_status": "processed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:55:23.308089+00:00",
+    "document_id": "df19eddc-0580-4818-af5f-11be7b78a119",
+    "document": {
+      "id": "df19eddc-0580-4818-af5f-11be7b78a119",
+      "name": "29_INV-001_mismatch.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 4624,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "INV-001",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "ABC Technologies",
+          "customer_name": "Northstar Services",
+          "subtotal": "5200",
+          "discount": null,
+          "shipping": null,
+          "tax": "500",
+          "total": "5700",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer workstation",
+              "quantity": "5",
+              "unit_price": "1040",
+              "amount": "5200"
+            }
+          ],
+          "source_pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "validation": [
+        [
+          "Duplicate supplier and invoice number",
+          "subtotal differs across documents",
+          "total differs across documents",
+          "subtotal differs across documents",
+          "total differs across documents",
+          "subtotal differs across documents",
+          "total differs across documents",
+          "subtotal differs across documents",
+          "subtotal differs across documents",
+          "total differs across documents",
+          "subtotal differs across documents"
+        ]
+      ],
+      "needs_review": true,
+      "created_at": "2026-12-13T18:55:23.291431+06:00",
+      "extracted_text": "[Page 1]\nSheet: Invoices\nInvoice number | Invoice date | Supplier name | Customer name | Currency | Subtotal | Tax | Total\nINV-001 | 2026-12-01 | ABC Technologies | Northstar Services | USD | 5200 | 500 | 5700\n[Page 2]\nSheet: Line items\nInvoice number | Description | Quantity | Unit price | Amount\nINV-001 | Computer workstation | 5 | 1040 | 5200"
+    },
+    "elapsed_seconds": 2.024
+  },
+  "03_images/10_blurry_invoice.png": {
+    "file": "03_images/10_blurry_invoice.png",
+    "scenario": "Moderate blur and downsampling",
+    "expected_status": "processed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:59:06.234400+00:00",
+    "document_id": "2ee18d3a-85ff-4bf9-851a-1c04a10d0da9",
+    "document": {
+      "id": "2ee18d3a-85ff-4bf9-851a-1c04a10d0da9",
+      "name": "10_blurry_invoice.png",
+      "type": "image/png",
+      "size": 67661,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "MV-1010",
+          "invoice_date": "2024-12-01",
+          "supplier_name": "Delta Test Trading",
+          "customer_name": "Norhetw Sarvce",
+          "subtotal": null,
+          "discount": null,
+          "shipping": null,
+          "tax": null,
+          "total": "1.10000",
+          "currency": "USO",
+          "line_items": null,
+          "source_pages": [
+            1
+          ]
+        }
+      ],
+      "validation": [
+        [
+          "Missing subtotal",
+          "Duplicate supplier and invoice number"
+        ]
+      ],
+      "needs_review": true,
+      "created_at": "2026-12-13T18:59:05.965531+06:00",
+      "extracted_text": "[Page 1]\nDelta Test Trading\nINVOICE\nMV-1010\n2024-12-01\nUSO\nNorhetw Sarvce\n4\n.\n…\nInvouce tolal\n1.10000"
+    },
+    "elapsed_seconds": 20.408
+  },
+  "03_images/09_rotated_invoice.jpg": {
+    "file": "03_images/09_rotated_invoice.jpg",
+    "scenario": "90-degree rotation",
+    "expected_status": "processed",
+    "upload_http_status": 202,
+    "started_at_utc": "2026-12-13T12:59:41.842486+00:00",
+    "document_id": "317e0d15-0929-4898-99b8-11b57b0d3b8f",
+    "document": {
+      "id": "317e0d15-0929-4898-99b8-11b57b0d3b8f",
+      "name": "09_rotated_invoice.jpg",
+      "type": "image/jpeg",
+      "size": 126715,
+      "status": "complete",
+      "progress": 100,
+      "error": null,
+      "invoices": [
+        {
+          "invoice_number": "INV-1009",
+          "invoice_date": "2026-12-01",
+          "supplier_name": "ABC Technologies",
+          "customer_name": "Northstar Services",
+          "subtotal": "1000.00",
+          "discount": null,
+          "shipping": null,
+          "tax": "100.00",
+          "total": "1100.00",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Computer monitor",
+              "quantity": "2",
+              "unit_price": "300.00",
+              "amount": "600.00"
+            },
+            {
+              "description": "Keyboard and mouse set",
+              "quantity": "4",
+              "unit_price": "100.00",
+              "amount": "400.00"
+            }
+          ],
+          "source_pages": [
+            1
+          ]
+        }
+      ],
+      "validation": [
+        []
+      ],
+      "needs_review": false,
+      "created_at": "2026-12-13T18:59:41.835409+06:00",
+      "extracted_text": "[Page 1]\nABC Technologies\nINVOICE\nBusiness documents - synthetic example\nInvoice number\nInvoice date\nINV-1009\n2026-12-01\nCurrency\nCustomer\nUSD\nNorthstar Services\nDescription\nQty\nUnit price\nAmount\nComputer monitor\n2\n300.00\n600.00\nKeyboard and mouse set\n4\n100.00\n400.00\nSubtotal\n1,000.00\nTax\n100.00\nInvoice total\n1,100.00\nFICTIONAL TEST DATA - NOT A REAL PAYMENT REQUEST\nPage1of 1"
+    },
+    "elapsed_seconds": 16.17
+  }
+}

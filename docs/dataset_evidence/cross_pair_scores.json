@@ -1,0 +1,103 @@
+[
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/15_INV-001_matching.pdf",
+    "expected": "match",
+    "actual": "match",
+    "pass": true,
+    "backend_differences": [],
+    "expected_differences": []
+  },
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/16_INV-001_matching.xlsx",
+    "expected": "match",
+    "actual": "match",
+    "pass": true,
+    "backend_differences": [],
+    "expected_differences": []
+  },
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/17_INV-001_mismatch.pdf",
+    "expected": "mismatch",
+    "actual": "mismatch",
+    "pass": true,
+    "backend_differences": [
+      "subtotal differs across documents",
+      "total differs across documents"
+    ],
+    "expected_differences": [
+      {
+        "field": "subtotal",
+        "source": 5000,
+        "reference": 5200
+      },
+      {
+        "field": "total",
+        "source": 5500,
+        "reference": 5700
+      },
+      {
+        "field": "line_items[0].unit_price",
+        "source": 1000,
+        "reference": 1040
+      },
+      {
+        "field": "line_items[0].amount",
+        "source": 5000,
+        "reference": 5200
+      }
+    ]
+  },
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/18_INV-001_mismatch.csv",
+    "expected": "mismatch",
+    "actual": "mismatch",
+    "pass": true,
+    "backend_differences": [
+      "total differs across documents"
+    ],
+    "expected_differences": [
+      {
+        "field": "total",
+        "source": 5500,
+        "reference": 5700
+      }
+    ]
+  },
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/29_INV-001_mismatch.xlsx",
+    "expected": "mismatch",
+    "actual": "mismatch",
+    "pass": true,
+    "backend_differences": [
+      "subtotal differs across documents",
+      "total differs across documents"
+    ],
+    "expected_differences": [
+      {
+        "field": "subtotal",
+        "source": 5000,
+        "reference": 5200
+      },
+      {
+        "field": "total",
+        "source": 5500,
+        "reference": 5700
+      },
+      {
+        "field": "line_items[0].unit_price",
+        "source": 1000,
+        "reference": 1040
+      },
+      {
+        "field": "line_items[0].amount",
+        "source": 5000,
+        "reference": 5200
+      }
+    ]
+  }
+]

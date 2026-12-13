@@ -1,0 +1,8 @@
+Invoice Number,DEMO-2026-001
+Invoice Date,2026-12-12
+Supplier,Acme Office Supplies
+Customer,Northwind Trading
+Currency,USD
+Subtotal,100.00
+Tax,10.00
+Total,110.00

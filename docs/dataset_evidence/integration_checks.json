@@ -1,0 +1,20 @@
+{
+  "keyword": {
+    "http_status": 200,
+    "result_count": 2,
+    "matched_dataset_01": true,
+    "elapsed_seconds": 0.011
+  },
+  "semantic": {
+    "http_status": 200,
+    "result_count": 20,
+    "matched_dataset_01": true,
+    "elapsed_seconds": 14.882
+  },
+  "correction_persistence": {
+    "http_status": 200,
+    "tax_null_after_reload": true,
+    "invoice_unchanged": true,
+    "audit_event_recorded": true
+  }
+}

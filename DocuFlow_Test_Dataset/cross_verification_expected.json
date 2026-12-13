@@ -1,0 +1,80 @@
+[
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/15_INV-001_matching.pdf",
+    "result": "match",
+    "differences": []
+  },
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/16_INV-001_matching.xlsx",
+    "result": "match",
+    "differences": []
+  },
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/17_INV-001_mismatch.pdf",
+    "result": "mismatch",
+    "differences": [
+      {
+        "field": "subtotal",
+        "source": 5000,
+        "reference": 5200
+      },
+      {
+        "field": "total",
+        "source": 5500,
+        "reference": 5700
+      },
+      {
+        "field": "line_items[0].unit_price",
+        "source": 1000,
+        "reference": 1040
+      },
+      {
+        "field": "line_items[0].amount",
+        "source": 5000,
+        "reference": 5200
+      }
+    ]
+  },
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/18_INV-001_mismatch.csv",
+    "result": "mismatch",
+    "differences": [
+      {
+        "field": "total",
+        "source": 5500,
+        "reference": 5700
+      }
+    ]
+  },
+  {
+    "source": "06_cross_verification/14_INV-001_source.pdf",
+    "reference": "06_cross_verification/29_INV-001_mismatch.xlsx",
+    "result": "mismatch",
+    "differences": [
+      {
+        "field": "subtotal",
+        "source": 5000,
+        "reference": 5200
+      },
+      {
+        "field": "total",
+        "source": 5500,
+        "reference": 5700
+      },
+      {
+        "field": "line_items[0].unit_price",
+        "source": 1000,
+        "reference": 1040
+      },
+      {
+        "field": "line_items[0].amount",
+        "source": 5000,
+        "reference": 5200
+      }
+    ]
+  }
+]

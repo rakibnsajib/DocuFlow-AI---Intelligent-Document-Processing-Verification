@@ -1,0 +1,5 @@
+Invoice number,Invoice date,Supplier name,Customer name,Currency,Subtotal,Tax,Total,Description,Quantity,Unit price,Amount
+INV-1014,2026-12-01,ABC Technologies,Northstar Services,USD,1000,100,1100,Computer monitor,2,300,600
+INV-1014,2026-12-01,ABC Technologies,Northstar Services,USD,1000,100,1100,Keyboard and mouse set,4,100,400
+INV-1015,2026-12-01,Cedar Office Supply,Northstar Services,USD,1000,0,1000,Computer monitor,2,300,600
+INV-1015,2026-12-01,Cedar Office Supply,Northstar Services,USD,1000,0,1000,Keyboard and mouse set,4,100,400

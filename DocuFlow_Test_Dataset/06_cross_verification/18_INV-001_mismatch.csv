@@ -1,0 +1,2 @@
+Invoice number,Invoice date,Supplier name,Customer name,Currency,Subtotal,Tax,Total,Description,Quantity,Unit price,Amount
+INV-001,2026-12-01,ABC Technologies,Northstar Services,USD,5000,500,5700,Computer workstation,5,1000,5000

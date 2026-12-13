@@ -1,0 +1,316 @@
+[
+  {
+    "file": "03_images/09_rotated_invoice.jpg",
+    "scenario": "90-degree rotation",
+    "expected_status": "processed",
+    "actual_status": "complete",
+    "needs_review": false,
+    "expected_invoices": 1,
+    "actual_invoices": 1,
+    "matched_invoices": 1,
+    "correct_fields": 8,
+    "labeled_fields": 8,
+    "field_errors": [],
+    "correct_line_items": 2,
+    "labeled_line_items": 2,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [],
+    "actual_validation": [
+      []
+    ],
+    "elapsed_seconds": 16.17,
+    "document_id": "317e0d15-0929-4898-99b8-11b57b0d3b8f"
+  },
+  {
+    "file": "03_images/10_blurry_invoice.png",
+    "scenario": "Moderate blur and downsampling",
+    "expected_status": "processed",
+    "actual_status": "complete",
+    "needs_review": true,
+    "expected_invoices": 1,
+    "actual_invoices": 1,
+    "matched_invoices": 1,
+    "correct_fields": 1,
+    "labeled_fields": 8,
+    "field_errors": [
+      {
+        "invoice": "INV-1010",
+        "field": "invoice_number",
+        "expected": "INV-1010",
+        "actual": "MV-1010"
+      },
+      {
+        "invoice": "INV-1010",
+        "field": "invoice_date",
+        "expected": "2026-12-01",
+        "actual": "2024-12-01"
+      },
+      {
+        "invoice": "INV-1010",
+        "field": "customer_name",
+        "expected": "Northstar Services",
+        "actual": "Norhetw Sarvce"
+      },
+      {
+        "invoice": "INV-1010",
+        "field": "currency",
+        "expected": "USD",
+        "actual": "USO"
+      },
+      {
+        "invoice": "INV-1010",
+        "field": "subtotal",
+        "expected": 1000,
+        "actual": null
+      },
+      {
+        "invoice": "INV-1010",
+        "field": "tax",
+        "expected": 100,
+        "actual": null
+      },
+      {
+        "invoice": "INV-1010",
+        "field": "total",
+        "expected": 1100,
+        "actual": "1.10000"
+      }
+    ],
+    "correct_line_items": 0,
+    "labeled_line_items": 2,
+    "missing_line_items": 2,
+    "extra_line_items": 0,
+    "expected_flags": [],
+    "actual_validation": [
+      [
+        "Missing subtotal",
+        "Duplicate supplier and invoice number"
+      ]
+    ],
+    "elapsed_seconds": 20.408,
+    "document_id": "2ee18d3a-85ff-4bf9-851a-1c04a10d0da9"
+  },
+  {
+    "file": "04_spreadsheets/11_multisheet_invoices.xlsx",
+    "scenario": "Two invoices and four line items on two sheets",
+    "expected_status": "processed",
+    "actual_status": "complete",
+    "needs_review": false,
+    "expected_invoices": 2,
+    "actual_invoices": 2,
+    "matched_invoices": 2,
+    "correct_fields": 16,
+    "labeled_fields": 16,
+    "field_errors": [],
+    "correct_line_items": 4,
+    "labeled_line_items": 4,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [],
+    "actual_validation": [
+      [],
+      []
+    ],
+    "elapsed_seconds": 4.14,
+    "document_id": "f167a2a6-0c29-44b4-a2c8-5137f8244c6a"
+  },
+  {
+    "file": "04_spreadsheets/12_legacy_invoice.xls",
+    "scenario": "Actual BIFF8 legacy XLS with two sheets",
+    "expected_status": "processed",
+    "actual_status": "complete",
+    "needs_review": true,
+    "expected_invoices": 1,
+    "actual_invoices": 1,
+    "matched_invoices": 1,
+    "correct_fields": 8,
+    "labeled_fields": 8,
+    "field_errors": [],
+    "correct_line_items": 2,
+    "labeled_line_items": 2,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [],
+    "actual_validation": [
+      [
+        "Duplicate supplier and invoice number"
+      ]
+    ],
+    "elapsed_seconds": 78.28,
+    "document_id": "08452035-7935-4316-b283-c68e77754233"
+  },
+  {
+    "file": "05_csv/13_invoice_records.csv",
+    "scenario": "CSV grouped by invoice identifier; header fields repeated per line item",
+    "expected_status": "processed",
+    "actual_status": "complete",
+    "needs_review": true,
+    "expected_invoices": 2,
+    "actual_invoices": 2,
+    "matched_invoices": 2,
+    "correct_fields": 16,
+    "labeled_fields": 16,
+    "field_errors": [],
+    "correct_line_items": 4,
+    "labeled_line_items": 4,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [],
+    "actual_validation": [
+      [
+        "Duplicate supplier and invoice number"
+      ],
+      []
+    ],
+    "elapsed_seconds": 2.03,
+    "document_id": "b5f9fefe-5896-4a34-8d82-61a2bf5c4e27"
+  },
+  {
+    "file": "06_cross_verification/16_INV-001_matching.xlsx",
+    "scenario": "Matching Excel reference",
+    "expected_status": "processed",
+    "actual_status": "complete",
+    "needs_review": true,
+    "expected_invoices": 1,
+    "actual_invoices": 1,
+    "matched_invoices": 1,
+    "correct_fields": 8,
+    "labeled_fields": 8,
+    "field_errors": [],
+    "correct_line_items": 1,
+    "labeled_line_items": 1,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [],
+    "actual_validation": [
+      [
+        "Duplicate supplier and invoice number",
+        "subtotal differs across documents",
+        "total differs across documents",
+        "total differs across documents",
+        "subtotal differs across documents",
+        "total differs across documents"
+      ]
+    ],
+    "elapsed_seconds": 2.022,
+    "document_id": "ebef278a-acf6-4537-a943-1ca45fdaf58e"
+  },
+  {
+    "file": "06_cross_verification/18_INV-001_mismatch.csv",
+    "scenario": "CSV total differs from PDF and fails financial check",
+    "expected_status": "needs_review",
+    "actual_status": "complete",
+    "needs_review": true,
+    "expected_invoices": 1,
+    "actual_invoices": 1,
+    "matched_invoices": 1,
+    "correct_fields": 8,
+    "labeled_fields": 8,
+    "field_errors": [],
+    "correct_line_items": 1,
+    "labeled_line_items": 1,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [
+      "total_mismatch"
+    ],
+    "actual_validation": [
+      [
+        "Subtotal minus discount plus shipping and tax differs from total",
+        "Duplicate supplier and invoice number",
+        "total differs across documents",
+        "total differs across documents",
+        "total differs across documents",
+        "subtotal differs across documents",
+        "subtotal differs across documents",
+        "total differs across documents"
+      ]
+    ],
+    "elapsed_seconds": 2.022,
+    "document_id": "2fd33221-b70f-447f-93e0-42dc58c2bfc6"
+  },
+  {
+    "file": "08_invalid_documents/25_corrupted.pdf",
+    "scenario": "Truncated invalid PDF must fail safely",
+    "expected_status": "failed",
+    "actual_status": "failed",
+    "needs_review": false,
+    "expected_invoices": 0,
+    "actual_invoices": 0,
+    "matched_invoices": 0,
+    "correct_fields": 0,
+    "labeled_fields": 0,
+    "field_errors": [],
+    "correct_line_items": 0,
+    "labeled_line_items": 0,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [
+      "corrupt_pdf"
+    ],
+    "actual_validation": [],
+    "elapsed_seconds": 4.03,
+    "document_id": "38df0f91-b7e3-49b8-9b02-edba0f45362b"
+  },
+  {
+    "file": "09_large_pdf/27_three_page_invoice.pdf",
+    "scenario": "One invoice spans three pages; 18 distinct line items",
+    "expected_status": "processed",
+    "actual_status": "complete",
+    "needs_review": true,
+    "expected_invoices": 1,
+    "actual_invoices": 1,
+    "matched_invoices": 1,
+    "correct_fields": 8,
+    "labeled_fields": 8,
+    "field_errors": [],
+    "correct_line_items": 18,
+    "labeled_line_items": 18,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [],
+    "actual_validation": [
+      [
+        "Duplicate supplier and invoice number"
+      ]
+    ],
+    "elapsed_seconds": 8.049,
+    "document_id": "86442624-7030-4935-9ca3-3a4cca1f1160"
+  },
+  {
+    "file": "06_cross_verification/29_INV-001_mismatch.xlsx",
+    "scenario": "PDF versus Excel: internally valid but different subtotal and total",
+    "expected_status": "processed",
+    "actual_status": "complete",
+    "needs_review": true,
+    "expected_invoices": 1,
+    "actual_invoices": 1,
+    "matched_invoices": 1,
+    "correct_fields": 8,
+    "labeled_fields": 8,
+    "field_errors": [],
+    "correct_line_items": 1,
+    "labeled_line_items": 1,
+    "missing_line_items": 0,
+    "extra_line_items": 0,
+    "expected_flags": [],
+    "actual_validation": [
+      [
+        "Duplicate supplier and invoice number",
+        "subtotal differs across documents",
+        "total differs across documents",
+        "subtotal differs across documents",
+        "total differs across documents",
+        "subtotal differs across documents",
+        "total differs across documents",
+        "subtotal differs across documents",
+        "subtotal differs across documents",
+        "total differs across documents",
+        "subtotal differs across documents"
+      ]
+    ],
+    "elapsed_seconds": 2.024,
+    "document_id": "df19eddc-0580-4818-af5f-11be7b78a119"
+  }
+]

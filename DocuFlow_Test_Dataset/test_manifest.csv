@@ -1,0 +1,30 @@
+file,scenario,expected_status,expected_errors,invoice_count,expected_pages,stress_test
+01_digital_pdf/01_valid_invoice.pdf,Correct digital invoice,processed,,1,,False
+01_digital_pdf/02_zero_tax.pdf,"Zero tax is a real value, not a missing field",processed,,1,,False
+01_digital_pdf/03_bdt_invoice.pdf,Currency and thousands separators,processed,,1,,False
+02_scanned_pdf/04_clean_scan.pdf,Image-only PDF: OCR required,processed,,1,,False
+02_scanned_pdf/05_low_quality_scan.pdf,Low-quality scanned PDF,processed,,1,,False
+03_images/06_invoice_photo.jpg,Simulated photographed invoice,processed,,1,,False
+03_images/07_receipt.png,PNG receipt,processed,,1,,False
+03_images/08_scanned_invoice.tiff,TIFF scan,processed,,1,,False
+03_images/09_rotated_invoice.jpg,90-degree rotation,processed,,1,,False
+03_images/10_blurry_invoice.png,Moderate blur and downsampling,processed,,1,,False
+04_spreadsheets/11_multisheet_invoices.xlsx,Two invoices and four line items on two sheets,processed,,2,,False
+04_spreadsheets/12_legacy_invoice.xls,Actual BIFF8 legacy XLS with two sheets,processed,,1,,False
+05_csv/13_invoice_records.csv,CSV grouped by invoice identifier; header fields repeated per line item,processed,,2,,False
+06_cross_verification/14_INV-001_source.pdf,Cross verification source PDF,processed,,1,,False
+06_cross_verification/15_INV-001_matching.pdf,Matching PDF reference,processed,,1,,False
+06_cross_verification/16_INV-001_matching.xlsx,Matching Excel reference,processed,,1,,False
+06_cross_verification/17_INV-001_mismatch.pdf,Internally valid PDF but differs from source,processed,,1,,False
+06_cross_verification/18_INV-001_mismatch.csv,CSV total differs from PDF and fails financial check,needs_review,total_mismatch,1,,False
+07_validation/19_incorrect_total.pdf,Subtotal + tax mismatch,needs_review,total_mismatch,1,,False
+07_validation/20_missing_tax.pdf,Missing tax must remain null,needs_review,missing_tax,1,,False
+07_validation/21_missing_invoice_number.pdf,Missing invoice number must remain null,needs_review,missing_invoice_number,1,,False
+07_validation/22_line_item_mismatch.pdf,Line amount differs from quantity times price and line amounts sum to wrong subtotal,needs_review,line_item_amount_mismatch;line_items_subtotal_mismatch,1,,False
+07_validation/23_invalid_numeric_total.pdf,Non-numeric total must be null/invalid and flagged,needs_review,invalid_total,1,,False
+07_validation/24_duplicate_invoice.pdf,Byte-identical duplicate of 01; upload original first,needs_review,duplicate_invoice,1,,False
+08_invalid_documents/25_corrupted.pdf,Truncated invalid PDF must fail safely,failed,corrupt_pdf,0,,False
+08_invalid_documents/26_unsupported.txt,Unsupported extension must be rejected,rejected,unsupported_format,0,,False
+09_large_pdf/27_three_page_invoice.pdf,One invoice spans three pages; 18 distinct line items,processed,,1,3,False
+09_large_pdf/28_stress_1000_pages.pdf,"1000 pages, one unique invoice per page; optional performance workload",processed,,1000,1000,True
+06_cross_verification/29_INV-001_mismatch.xlsx,PDF versus Excel: internally valid but different subtotal and total,processed,,1,,False

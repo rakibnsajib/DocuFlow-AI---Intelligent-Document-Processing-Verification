@@ -1,0 +1,65 @@
+# AI-Powered Document Intelligence System
+# Native Windows / no Docker setup. Python 3.11 recommended.
+# Install PaddlePaddle CPU runtime first
+# or install the appropriate GPU runtime and remove the CPU package below.
+
+# Backend API
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic>=2,<3
+pydantic-settings
+python-dotenv
+httpx
+
+# LLM and LangChain
+langchain>=1,<2
+langchain-groq>=1.2.1,<2
+langchain-text-splitters
+langchain-huggingface
+
+# PDF and image processing
+PyMuPDF
+pdfplumber
+pypdf
+Pillow
+opencv-contrib-python
+
+# OCR (CPU)
+paddlepaddle==3.2.0
+paddleocr>=3,<4
+
+# Excel and CSV processing
+numpy
+pandas
+openpyxl
+xlrd
+
+# Database and migrations
+SQLAlchemy>=2,<3
+psycopg[binary]
+alembic
+
+# Embeddings and semantic search
+sentence-transformers
+chromadb
+# Optional instead of Chroma: pgvector (requires PostgreSQL extension)
+
+# Background jobs: PostgreSQL-backed standalone Python worker
+# File storage: local filesystem (pathlib, shutil)
+
+# Validation and file handling
+rapidfuzz
+filetype
+tenacity
+
+# Testing and evaluation
+pytest
+pytest-asyncio
+pytest-cov
+pytest-mock
+scikit-learn
+psutil
+
+# Code quality
+ruff

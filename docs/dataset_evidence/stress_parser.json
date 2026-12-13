@@ -1,0 +1,10 @@
+{
+  "source": "DocuFlow_Test_Dataset\\09_large_pdf\\28_stress_1000_pages.pdf",
+  "pages_parsed": 1000,
+  "invoice_segments": 1000,
+  "parse_seconds": 6.838,
+  "segmentation_seconds": 0.007,
+  "python_heap_peak_mb": 18.76,
+  "ai_requests": 0,
+  "scope": "local parser and segmentation only"
+}
